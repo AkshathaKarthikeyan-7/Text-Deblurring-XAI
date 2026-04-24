@@ -1,0 +1,16 @@
+{
+  "epochs": 100,
+  "batch_size": 8,
+  "lr": 0.0001,
+  "T": 500,
+  "num_train": 3000,
+  "num_val": 400,
+  "img_w": 256,
+  "img_h": 64,
+  "base_ch": 32,
+  "seed": 42,
+  "num_workers": 2,
+  "save_every": 10,
+  "sample_stride": 5,
+  "results_dir": "results"
+}

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Text Deblurring XAI — Evaluation Report</title>
+<style>
+  body { font-family: 'Segoe UI', sans-serif; max-width: 1100px; margin: auto; padding: 2rem; color: #222; }
+  h1 { color: #1a237e; border-bottom: 2px solid #1a237e; padding-bottom: .5rem; }
+  h2 { color: #283593; margin-top: 2rem; }
+  .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.5rem 0; }
+  .metric-box { background: #e8eaf6; border-radius: 10px; padding: 1.2rem; text-align: center; }
+  .metric-box .value { font-size: 2rem; font-weight: bold; color: #1a237e; }
+  .metric-box .label { font-size: .85rem; color: #555; margin-top: .3rem; }
+  .sample-card { border: 1px solid #e0e0e0; border-radius: 10px; padding: 1.5rem; margin: 1.5rem 0; }
+  .sample-card h3 { color: #283593; margin-top: 0; }
+  .metrics-table { width: 100%; border-collapse: collapse; margin: .8rem 0; }
+  .metrics-table th, .metrics-table td { padding: .5rem .8rem; border: 1px solid #e0e0e0; text-align: left; }
+  .metrics-table th { background: #e8eaf6; }
+  .images { display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+  .images figure { margin: 0; }
+  .images img { max-width: 100%; border-radius: 6px; border: 1px solid #e0e0e0; }
+  .images figcaption { font-size: .8rem; color: #666; text-align: center; margin-top: .3rem; }
+  .method-tag { display: inline-block; background: #e8eaf6; border-radius: 4px;
+                  padding: .2rem .6rem; font-size: .8rem; margin: .2rem; }
+</style>
+</head>
+<body>
+<h1>Text Deblurring Using Diffusion Models — Evaluation Report</h1>
+<p>XAI methods: <span class="method-tag">GradCAM</span>
+<span class="method-tag">Integrated Gradients</span>
+<span class="method-tag">LIME</span></p>
+
+<h2>Overall Metrics</h2>
+<div class="summary-grid">
+  <div class="metric-box">
+    <div class="value">17.7</div>
+    <div class="label">Blurry PSNR (dB)</div>
+  </div>
+  <div class="metric-box">
+    <div class="value">24.1</div>
+    <div class="label">Deblurred PSNR (dB)</div>
+  </div>
+  <div class="metric-box">
+    <div class="value">0.662</div>
+    <div class="label">Blurry SSIM</div>
+  </div>
+  <div class="metric-box">
+    <div class="value">0.993</div>
+    <div class="label">Deblurred SSIM</div>
+  </div>
+</div>
+
+<h2>Per-Sample Results</h2>
+
+        <div class="sample-card">
+          <h3>Sample 1: <em>Data augmentation prevents overfitting in small da…</em></h3>
+          <table class="metrics-table">
+            <tr><th>Metric</th><th>Blurry Input</th><th>Deblurred</th></tr>
+            <tr><td>PSNR (dB)</td><td>16.85</td><td>24.11</td></tr>
+            <tr><td>SSIM</td><td>0.564</td><td>0.994</td></tr>
+            
+            <tr><td>OCR (GT text)</td><td colspan="2">Data augmentation prevents overfitting in small datasets</td></tr>
+            <tr><td>OCR (blurry)</td><td colspan="2">rs</td></tr>
+            <tr><td>OCR (deblurred)</td><td colspan="2">Cat augmentation prevens overfitting in email Gatese’</td></tr>
+            <tr><td>CER before/after</td>
+                <td>96.43% -> 16.07%</td>
+                <td style="color:green">↓ 80.36%</td>
+            
+          </table>
+          <div class="images">
+            <figure><img src="sample_00_comparison.png"><figcaption>Blurry | Deblurred | Sharp GT</figcaption></figure>
+            <figure><img src="sample_00_xai.png"><figcaption>XAI Analysis</figcaption></figure>
+          </div>
+        </div>
+        
+        <div class="sample-card">
+          <h3>Sample 2: <em>Convolutional neural networks extract spatial feat…</em></h3>
+          <table class="metrics-table">
+            <tr><th>Metric</th><th>Blurry Input</th><th>Deblurred</th></tr>
+            <tr><td>PSNR (dB)</td><td>18.11</td><td>24.01</td></tr>
+            <tr><td>SSIM</td><td>0.760</td><td>0.994</td></tr>
+            
+            <tr><td>OCR (GT text)</td><td colspan="2">Convolutional neural networks extract spatial features</td></tr>
+            <tr><td>OCR (blurry)</td><td colspan="2">iz .</td></tr>
+            <tr><td>OCR (deblurred)</td><td colspan="2">Convolutional neural networks ectract spatial leatures</td></tr>
+            <tr><td>CER before/after</td>
+                <td>96.30% -> 3.70%</td>
+                <td style="color:green">↓ 92.59%</td>
+            
+          </table>
+          <div class="images">
+            <figure><img src="sample_01_comparison.png"><figcaption>Blurry | Deblurred | Sharp GT</figcaption></figure>
+            <figure><img src="sample_01_xai.png"><figcaption>XAI Analysis</figcaption></figure>
+          </div>
+        </div>
+        
+        <div class="sample-card">
+          <h3>Sample 3: <em>PyTorch makes research fast and reproducible…</em></h3>
+          <table class="metrics-table">
+            <tr><th>Metric</th><th>Blurry Input</th><th>Deblurred</th></tr>
+            <tr><td>PSNR (dB)</td><td>18.43</td><td>25.09</td></tr>
+            <tr><td>SSIM</td><td>0.671</td><td>0.995</td></tr>
+            
+            <tr><td>OCR (GT text)</td><td colspan="2">PyTorch makes research fast and reproducible</td></tr>
+            <tr><td>OCR (blurry)</td><td colspan="2">5 -</td></tr>
+            <tr><td>OCR (deblurred)</td><td colspan="2">Py Torch males research best and reproduc i bee</td></tr>
+            <tr><td>CER before/after</td>
+                <td>97.73% -> 15.91%</td>
+                <td style="color:green">↓ 81.82%</td>
+            
+          </table>
+          <div class="images">
+            <figure><img src="sample_02_comparison.png"><figcaption>Blurry | Deblurred | Sharp GT</figcaption></figure>
+            <figure><img src="sample_02_xai.png"><figcaption>XAI Analysis</figcaption></figure>
+          </div>
+        </div>
+        
+        <div class="sample-card">
+          <h3>Sample 4: <em>Tesseract reads characters from document images…</em></h3>
+          <table class="metrics-table">
+            <tr><th>Metric</th><th>Blurry Input</th><th>Deblurred</th></tr>
+            <tr><td>PSNR (dB)</td><td>18.31</td><td>22.68</td></tr>
+            <tr><td>SSIM</td><td>0.695</td><td>0.992</td></tr>
+            
+            <tr><td>OCR (GT text)</td><td colspan="2">Tesseract reads characters from document images</td></tr>
+            <tr><td>OCR (blurry)</td><td colspan="2">:</td></tr>
+            <tr><td>OCR (deblurred)</td><td colspan="2">Teme ract reads characters from Gocume nt images</td></tr>
+            <tr><td>CER before/after</td>
+                <td>100.00% -> 10.64%</td>
+                <td style="color:green">↓ 89.36%</td>
+            
+          </table>
+          <div class="images">
+            <figure><img src="sample_03_comparison.png"><figcaption>Blurry | Deblurred | Sharp GT</figcaption></figure>
+            <figure><img src="sample_03_xai.png"><figcaption>XAI Analysis</figcaption></figure>
+          </div>
+        </div>
+        
+        <div class="sample-card">
+          <h3>Sample 5: <em>Natural language processing and vision are converg…</em></h3>
+          <table class="metrics-table">
+            <tr><th>Metric</th><th>Blurry Input</th><th>Deblurred</th></tr>
+            <tr><td>PSNR (dB)</td><td>17.01</td><td>23.39</td></tr>
+            <tr><td>SSIM</td><td>0.534</td><td>0.993</td></tr>
+            
+            <tr><td>OCR (GT text)</td><td colspan="2">Natural language processing and vision are converging</td></tr>
+            <tr><td>OCR (blurry)</td><td colspan="2">rs</td></tr>
+            <tr><td>OCR (deblurred)</td><td colspan="2">Matural language proce sing and yruon are converging</td></tr>
+            <tr><td>CER before/after</td>
+                <td>96.23% -> 11.32%</td>
+                <td style="color:green">↓ 84.91%</td>
+            
+          </table>
+          <div class="images">
+            <figure><img src="sample_04_comparison.png"><figcaption>Blurry | Deblurred | Sharp GT</figcaption></figure>
+            <figure><img src="sample_04_xai.png"><figcaption>XAI Analysis</figcaption></figure>
+          </div>
+        </div>
+        
+        <div class="sample-card">
+          <h3>Sample 6: <em>Transfer learning leverages pretrained representat…</em></h3>
+          <table class="metrics-table">
+            <tr><th>Metric</th><th>Blurry Input</th><th>Deblurred</th></tr>
+            <tr><td>PSNR (dB)</td><td>17.97</td><td>22.75</td></tr>
+            <tr><td>SSIM</td><td>0.786</td><td>0.991</td></tr>
+            
+            <tr><td>OCR (GT text)</td><td colspan="2">Transfer learning leverages pretrained representations</td></tr>
+            <tr><td>OCR (blurry)</td><td colspan="2">= :</td></tr>
+            <tr><td>OCR (deblurred)</td><td colspan="2">Transfer earning leverages pretrained re presentation</td></tr>
+            <tr><td>CER before/after</td>
+                <td>98.15% -> 5.56%</td>
+                <td style="color:green">↓ 92.59%</td>
+            
+          </table>
+          <div class="images">
+            <figure><img src="sample_05_comparison.png"><figcaption>Blurry | Deblurred | Sharp GT</figcaption></figure>
+            <figure><img src="sample_05_xai.png"><figcaption>XAI Analysis</figcaption></figure>
+          </div>
+        </div>
+        
+        <div class="sample-card">
+          <h3>Sample 7: <em>PSNR and SSIM measure image reconstruction quality…</em></h3>
+          <table class="metrics-table">
+            <tr><th>Metric</th><th>Blurry Input</th><th>Deblurred</th></tr>
+            <tr><td>PSNR (dB)</td><td>17.74</td><td>26.77</td></tr>
+            <tr><td>SSIM</td><td>0.767</td><td>0.997</td></tr>
+            
+            <tr><td>OCR (GT text)</td><td colspan="2">PSNR and SSIM measure image reconstruction quality</td></tr>
+            <tr><td>OCR (blurry)</td><td colspan="2">rs</td></tr>
+            <tr><td>OCR (deblurred)</td><td colspan="2">PSNRand SSM measure image reconstruction quality</td></tr>
+            <tr><td>CER before/after</td>
+                <td>96.00% -> 4.00%</td>
+                <td style="color:green">↓ 92.00%</td>
+            
+          </table>
+          <div class="images">
+            <figure><img src="sample_06_comparison.png"><figcaption>Blurry | Deblurred | Sharp GT</figcaption></figure>
+            <figure><img src="sample_06_xai.png"><figcaption>XAI Analysis</figcaption></figure>
+          </div>
+        </div>
+        
+        <div class="sample-card">
+          <h3>Sample 8: <em>Tesseract reads characters from document images…</em></h3>
+          <table class="metrics-table">
+            <tr><th>Metric</th><th>Blurry Input</th><th>Deblurred</th></tr>
+            <tr><td>PSNR (dB)</td><td>17.59</td><td>26.80</td></tr>
+            <tr><td>SSIM</td><td>0.622</td><td>0.996</td></tr>
+            
+            <tr><td>OCR (GT text)</td><td colspan="2">Tesseract reads characters from document images</td></tr>
+            <tr><td>OCR (blurry)</td><td colspan="2">rs</td></tr>
+            <tr><td>OCR (deblurred)</td><td colspan="2">Teme ract meats ¢ naracters trom dox ume nt images</td></tr>
+            <tr><td>CER before/after</td>
+                <td>95.74% -> 25.53%</td>
+                <td style="color:green">↓ 70.21%</td>
+            
+          </table>
+          <div class="images">
+            <figure><img src="sample_07_comparison.png"><figcaption>Blurry | Deblurred | Sharp GT</figcaption></figure>
+            <figure><img src="sample_07_xai.png"><figcaption>XAI Analysis</figcaption></figure>
+          </div>
+        </div>
+        
+        <div class="sample-card">
+          <h3>Sample 9: <em>Batch normalization stabilizes deep network traini…</em></h3>
+          <table class="metrics-table">
+            <tr><th>Metric</th><th>Blurry Input</th><th>Deblurred</th></tr>
+            <tr><td>PSNR (dB)</td><td>17.67</td><td>22.87</td></tr>
+            <tr><td>SSIM</td><td>0.636</td><td>0.992</td></tr>
+            
+            <tr><td>OCR (GT text)</td><td colspan="2">Batch normalization stabilizes deep network training</td></tr>
+            <tr><td>OCR (blurry)</td><td colspan="2">“ . .</td></tr>
+            <tr><td>OCR (deblurred)</td><td colspan="2">Batch normalization stabilizes Gee p network training</td></tr>
+            <tr><td>CER before/after</td>
+                <td>96.15% -> 3.85%</td>
+                <td style="color:green">↓ 92.31%</td>
+            
+          </table>
+          <div class="images">
+            <figure><img src="sample_08_comparison.png"><figcaption>Blurry | Deblurred | Sharp GT</figcaption></figure>
+            <figure><img src="sample_08_xai.png"><figcaption>XAI Analysis</figcaption></figure>
+          </div>
+        </div>
+        
+        <div class="sample-card">
+          <h3>Sample 10: <em>Natural language processing and vision are converg…</em></h3>
+          <table class="metrics-table">
+            <tr><th>Metric</th><th>Blurry Input</th><th>Deblurred</th></tr>
+            <tr><td>PSNR (dB)</td><td>17.08</td><td>22.14</td></tr>
+            <tr><td>SSIM</td><td>0.587</td><td>0.990</td></tr>
+            
+            <tr><td>OCR (GT text)</td><td colspan="2">Natural language processing and vision are converging</td></tr>
+            <tr><td>OCR (blurry)</td><td colspan="2">rs</td></tr>
+            <tr><td>OCR (deblurred)</td><td colspan="2">Natural language procesHing and vHion are converging</td></tr>
+            <tr><td>CER before/after</td>
+                <td>96.23% -> 5.66%</td>
+                <td style="color:green">↓ 90.57%</td>
+            
+          </table>
+          <div class="images">
+            <figure><img src="sample_09_comparison.png"><figcaption>Blurry | Deblurred | Sharp GT</figcaption></figure>
+            <figure><img src="sample_09_xai.png"><figcaption>XAI Analysis</figcaption></figure>
+          </div>
+        </div>
+        
+
+<hr>
+<p style="color:#999; font-size:.85rem;">
+Generated by <strong>text_deblur_xai</strong> evaluation pipeline.
+Model: Conditional DDPM (U-Net backbone) | Framework: PyTorch
+</p>
+</body>
+</html>
